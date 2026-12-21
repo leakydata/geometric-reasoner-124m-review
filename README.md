@@ -49,6 +49,13 @@ That's what a well-trained specialist looks like: it learned its training format
 of the facts. (To be fair, Sophontic's model copes better than the script when rules are reworded. Details are in the fine
 print at the bottom.)
 
+**What the shuffle shows about the test.** The test puzzles come from the same puzzle generator as the puzzles Sophontic's
+model was trained on, written in the same layout. Change nothing but the order of the facts, and on ordering puzzles it
+drops from 100% to about 30%. So the 100% shows that Sophontic's model learned this generator's puzzles in this
+generator's layout. It doesn't show reasoning that carries over to puzzles written differently. It isn't
+memorising the exact test questions, though: it scored 100% on 720 new puzzles we generated ourselves. Its training data
+isn't public, so nobody outside the company can check how close the training puzzles were to the test.
+
 ## Did it beat Astra? No.
 
 > [!IMPORTANT]
