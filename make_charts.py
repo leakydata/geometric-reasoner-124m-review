@@ -77,7 +77,15 @@ soph, astra = [50]*6, [50, 50, 50, 50, 0, 50]
 x = np.arange(6); w = 0.36
 ax.bar(x - w/2 - 0.01, soph, w, color=BLUE, edgecolor="white", linewidth=2, label="Sophontic 124M")
 ax.bar(x + w/2 + 0.01, astra, w, color=AQUA, edgecolor="white", linewidth=2, label="GPT-6 Astra")
-ax.text(4 + w/2 + 0.01, 1.2, "0", ha="center", fontsize=10.5)
+_hint = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rule_hint_results.json")
+if os.path.exists(_hint):
+    import json as _j
+    told = _j.load(open(_hint))["results"]["rule_stated"]["pairs_correct"]
+    ax.bar(4 + w/2 + 0.01, told, w, color=AQUA, edgecolor=TXT, linewidth=1.2, hatch="//")
+    ax.text(4 + w/2 + 0.01, told / 2, f"{told}\n(told\nthe rule)", ha="center", va="center", fontsize=8.5, color=TXT,
+            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none"))
+else:
+    ax.text(4 + w/2 + 0.01, 1.2, "0", ha="center", fontsize=10.5)
 for xi in (0, 1, 2, 3, 5): ax.text(xi, 52, "tie", ha="center", fontsize=10.5, color=TXT2)
 ax.text(4, 52, "puzzles contradict\nthemselves", ha="center", fontsize=9.5, color=TXT, fontweight="bold")
 ax.set_xticks(x, fams); ax.set_ylim(0, 64); ax.set_yticks([0, 25, 50])
