@@ -33,13 +33,14 @@ def save(fig, name, title, sub):
     fig.savefig(OUT + name, dpi=160, facecolor="white"); plt.close(fig)
 
 # 1. Who passes their test
-fig, ax = plt.subplots(figsize=(8, 3.6)); fig.subplots_adjust(left=0.33, right=0.97, top=0.82, bottom=0.1)
-labels = ["Sophontic 124M model", "80-line Python script (no AI)", "GPT-6 Astra (hardest level only)",
-          "COCONUT-style model (124M)", "Chain-of-thought model (124M)", "Plain GPT-2 (124M)"]
-vals = [100, 100, 83.3, 60.5, 24.6, 1.0]
-hbars(ax, labels, vals, [BLUE, ORANGE, BLUE, BLUE, BLUE, BLUE], lambda v: f"{v:g}%")
-save(fig, "1-scores.png", "A simple script passes their test as well as their AI",
-     "Share of puzzle pairs answered correctly both ways (their 3,000-pair test; Astra was given the 300 hardest)")
+fig, ax = plt.subplots(figsize=(8, 4.6)); fig.subplots_adjust(left=0.36, right=0.97, top=0.82, bottom=0.08)
+labels = ["Sophontic 124M model", "80-line Python script (no AI)", "Claude Opus 5 *", "Gemini 3.1 Pro *",
+          "GPT-6 Astra *", "Ministral 8B * (untrained on it)", "COCONUT-style model (124M)",
+          "Chain-of-thought model (124M)", "Plain GPT-2 (124M)"]
+vals = [100, 100, 100, 100, 83.3, 70.7, 60.5, 24.6, 1.0]
+hbars(ax, labels, vals, [BLUE, ORANGE] + [BLUE] * 7, lambda v: f"{v:g}%", h=0.55)
+save(fig, "1-scores.png", "A simple script, and two big AIs, score as well as their model",
+     "Puzzle pairs answered correctly both ways, from Sophontic's own data. * Given only the 300 hardest pairs; others the full 3,000.")
 
 # 2. When the wording changes
 import numpy as np

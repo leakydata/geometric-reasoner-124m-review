@@ -9,8 +9,9 @@ and tested it. Everything below can be rerun by anyone.
 
 - ✅ **The model is real and works on its own test.** It scores 100%, including on new puzzles it never saw.
 - ⚠️ **An 80-line Python script with no AI also scores 100%** on their puzzles. So the test can't show anything special.
-- ⚠️ **It didn't out-reason GPT-6 Astra.** On every puzzle with one clear answer, they tied. Astra's whole loss is on
-  puzzles that contradict themselves as written.
+- ❌ **It did not out-reason GPT-6 Astra.** On every puzzle with one clear answer, they tied. Astra's whole loss is on
+  puzzles that contradict themselves as written and have no correct answer in plain logic. Two other big models in their own data, Claude Opus 5 and Gemini
+  3.1 Pro, scored a perfect 300/300.
 - ❌ **The secret ingredient is secret.** Their papers say the training method is "proprietary and held under NDA".
   Nobody can check the main claim.
 - ❌ **The video says things their own papers contradict**, and leaves out the model's weak scores on public tests.
@@ -26,7 +27,7 @@ Getting both right is a "strict flip".
 
 These puzzles follow fixed rules, so ordinary code can solve them exactly. [`solver.py`](solver.py) does, in 80 lines.
 
-![Score chart: Sophontic model 100%, 80-line script 100%, GPT-6 Astra 83.3%, COCONUT 60.5%, chain-of-thought 24.6%, plain GPT-2 1%](img/1-scores.png)
+![Score chart: Sophontic model 100%, 80-line script 100%, Claude Opus 5 100%, Gemini 3.1 Pro 100%, GPT-6 Astra 83.3%, Ministral 8B 70.7%, COCONUT 60.5%, chain-of-thought 24.6%, plain GPT-2 1%](img/1-scores.png)
 
 Small AI models learning this kind of puzzle isn't new either. [RuleTaker](https://arxiv.org/pdf/2002.05867) did it in
 2020, and [COCONUT](https://arxiv.org/html/2412.06769) trained the same-sized GPT-2 on
@@ -44,7 +45,12 @@ That's what a well-trained specialist looks like: it learned its training format
 of the facts. (To be fair, the model copes better than the script when rules are reworded. Details are in the fine
 print at the bottom.)
 
-## Did it beat Astra? Only on puzzles that contradict themselves
+## Did it beat Astra? No.
+
+> [!IMPORTANT]
+> **The small model did not out-reason GPT-6 Astra.** On every puzzle type with one clear answer, they tied: a
+> perfect 50 out of 50 each. Astra's entire loss is one puzzle type whose questions **contradict themselves as
+> written** and have no correct answer in plain logic. The answer key depends on a rule the puzzles never state.
 
 ![Bar chart: Sophontic and Astra both score 50 of 50 on five puzzle types; on conflicting rules Sophontic 50, Astra 0](img/4-astra.png)
 
@@ -61,18 +67,22 @@ he isn't. In ordinary logic there's no single right answer. The answer key assum
 Sophontic's model was trained on that convention. Astra wasn't told it, and answered "True" every time. Our script
 only got these right after we wrote the convention in by hand.
 
+Other big models in Sophontic's own data worked the convention out: **Claude Opus 5 and Gemini 3.1 Pro both scored a
+perfect 300 out of 300**, these puzzles included. They tie the small model. The video's face-off used Astra.
+
 **So the small model didn't out-reason Astra. It knew a house rule that Astra was never told.**
 
 ## What the video says vs. what their own papers say
 
 | The video | Sophontic's own documents |
 |---|---|
+| A "tiny laptop model" against "AGI" in a "reasoning face-off" | Their own data has two giants that score a perfect 300/300 on the same puzzles: Claude Opus 5 and Gemini 3.1 Pro. The face-off used Astra (250/300). Qwen 2.5 72B (271/300) also beat Astra. |
 | "crush the giants by up to three orders of magnitude" (host) | Paper 11: the claim that it beats bigger models "has not been empirically vouched against actual standard-trained baselines at larger scales." |
 | Shows a fix for "catastrophic forgetting" (Julian) | Their own data notes: "Identifying the cause would require an experiment that varies the proposed cause." |
 | "open source everything ... the entire secret sauce" (host) | Paper 11: "the precise gradient form, the geometric quantities it operates on, and the training schedule — is proprietary and held under NDA." Only the finished model was released, not how to train it. |
 | Chain-of-thought model "getting a 38%" | That's an early checkpoint. The one in their recorded comparison scored 24.6%. |
 | All models had "the same amount of training on the same data" | Not documented. Their model was built in several training stages; the repo doesn't show the budgets match. |
-| Small models can't reason below "70 billion parameters" | False for this kind of task (RuleTaker, COCONUT above), and an 80-line script needs zero parameters. |
+| Small models can't reason below "70 billion parameters" | False. Small models already do this:<br>• **RoBERTa-large, 355M**: ~99% on RuleTaker puzzles ([2020](https://arxiv.org/pdf/2002.05867))<br>• **GPT-2, 124M**: trained on ProntoQA/ProsQA, 97% on ProsQA ([COCONUT, 2024](https://arxiv.org/html/2412.06769))<br>• **Ministral 8B**: 70.7% on Sophontic's hardest level, never trained on it (their own data)<br>• **Qwen3 8B**: 69.0%, same (their own data)<br>• **COCONUT-style GPT-2, 124M**: 60.5% (their own data)<br>• **Chain-of-thought GPT-2, 124M**: up to 41.7% (their own data)<br>• **80-line script, 0 parameters**: 100% |
 | The flip test is something Sophontic "coined" | The name is theirs. The method is years old: [contrast sets](https://aclanthology.org/2020.findings-emnlp.117/), [counterfactual data](https://arxiv.org/abs/1909.12434), [CheckList](https://aclanthology.org/2020.acl-main.442/) (all 2020). |
 | Not mentioned | Their public-benchmark scores, below: |
 
@@ -135,7 +145,7 @@ everything here can be rerun. If we got something wrong,
 | Claim | Verdict |
 |---|---|
 | 100% strict flip on their test | True (recorded 3,000/3,000; we got 720/720 on new puzzles) |
-| Beats Astra on flip rate at the hardest level | Misleading: 300/300 vs 250/300, but they tie on every puzzle type with a clear answer; the gap is all on self-contradicting puzzles |
+| Beats Astra on flip rate at the hardest level | Misleading: 300/300 vs 250/300, but they tie on every puzzle type with a clear answer; the gap is all on self-contradicting puzzles. Claude Opus 5 and Gemini 3.1 Pro score 300/300 in their own data |
 | Small models can't reason below ~70B parameters | False for this task type |
 | Standard tests have no flip test; Sophontic coined it | False as a claim of novelty |
 | Crushes giants "by up to three orders of magnitude" | Contradicted by their own Paper 11 |
