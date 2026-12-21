@@ -49,6 +49,23 @@ That's what a well-trained specialist looks like: it learned its training format
 of the facts. (To be fair, Sophontic's model copes better than the script when rules are reworded. Details are in the fine
 print at the bottom.)
 
+**What we mean by shuffling.** An ordering puzzle has two kinds of sentences: comparison rules ("Priffs are taller
+than niffs") and "who is what" lines ("Pip is a priff"). Their generator always writes the rules first. In all 1,000
+ordering questions in Sophontic's test, every comparison rule comes before every "who is what" line. We kept every
+sentence word for word and only changed the order:
+
+![Diagram: the same three sentences in two orders. As generated (rule first), Sophontic's model answers True, correct. Shuffled (Pip is a priff first), it answers False, wrong.](img/8-shuffle-example.png)
+
+Another one, also a real result. The right answer is False both times:
+
+| | Puzzle | Sophontic's model |
+|---|---|---|
+| As generated | Mrills are taller than grells. Rex is a grell. Wren is a mrill. True or false: Rex is taller than Wren. | False ✓ |
+| Shuffled | Wren is a mrill. Mrills are taller than grells. Rex is a grell. True or false: Rex is taller than Wren. | True ✗ |
+
+Shuffled, Sophontic's model got 119 of 240 ordering questions right, about a coin flip. Our script got all of them
+right, because the order doesn't change the logic.
+
 **What the shuffle shows about the test.** The test puzzles come from the same puzzle generator as the puzzles Sophontic's
 model was trained on, written in the same layout. Change nothing but the order of the facts, and on ordering puzzles it
 drops from 100% to about 30%. So the 100% shows that Sophontic's model learned this generator's puzzles in this
