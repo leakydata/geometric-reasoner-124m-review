@@ -85,14 +85,18 @@ if os.path.exists(_hint):
     ax.text(4 + w/2 + 0.01, told / 2, f"{told} when\ntold the rule\n(0 without)", ha="center", va="center", fontsize=8.5, color=TXT,
             bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none"))
 else:
-    ax.text(4 + w/2 + 0.01, 1.2, "0", ha="center", fontsize=10.5)
+    # Untested projection: empty dashed outline, clearly labelled. Replaced by the real bar once measured.
+    ax.bar(4 + w/2 + 0.01, 50, w, fill=False, edgecolor=AQUA, linewidth=1.8, linestyle=(0, (4, 3)))
+    ax.text(4 + w/2 + 0.01, 2.5, "0", ha="center", fontsize=10.5, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none"))
+    ax.text(4 + w/2 + 0.01, 27, "if told\nthe rule?\n(untested)", ha="center", va="center", fontsize=8.5, color=TXT,
+            bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none"))
 for xi in (0, 1, 2, 3, 5): ax.text(xi, 52, "tie", ha="center", fontsize=10.5, color=TXT2)
 ax.text(4, 52, "puzzles contradict\nthemselves", ha="center", fontsize=9.5, color=TXT, fontweight="bold")
 ax.set_xticks(x, fams); ax.set_ylim(0, 64); ax.set_yticks([0, 25, 50])
 ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x", colors=TXT)
 ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 1.2), ncol=2)
 save(fig, "4-astra.png", "Where puzzles have one clear answer, they tie",
-     "Hardest level: pairs (out of 50) answered correctly both ways, by puzzle type. The entire gap is one type whose puzzles contradict themselves as written.")
+     "Hardest level: pairs (out of 50) answered correctly both ways, by puzzle type. The entire gap is one type whose puzzles contradict themselves as written. Dashed outline: Astra if told the house rule, not yet tested (models that knew the rule all scored 50).")
 
 # 5. Public benchmarks vs their own prediction
 names = ["RuleTaker-style", "ProofWriter", "BoolQ", "LogiQA", "CLUTRR"]

@@ -54,7 +54,11 @@ print at the bottom.)
 
 ![Diagram: Alex is a yask and a narf. "Yasks are shy" says Alex is shy; "Narfs are not shy" and "Things that are both are not shy" say he isn't. That is a contradiction with no correct answer in plain logic. The answer key's hidden rule is "the more specific rule wins". Astra was never told it and scored 0 of 50; the Sophontic model was trained on puzzles graded by that key and scored 50 of 50.](img/6-contradiction.png)
 
-![Bar chart: Sophontic and Astra both score 50 of 50 on five puzzle types; on conflicting rules Sophontic 50, Astra 0](img/4-astra.png)
+![Bar chart: Sophontic and Astra both score 50 of 50 on five puzzle types; on conflicting rules Sophontic 50, Astra 0, with a dashed outline at 50 marking Astra if told the house rule, not yet tested](img/4-astra.png)
+
+The dashed outline is a prediction, not a measurement: every model in their data that knew the rule scored 50, but
+Astra hasn't been rerun with the rule yet. [`test_rule_hint.py`](test_rule_hint.py) does that, and the chart replaces the
+outline with the real result.
 
 ![Bar chart: conflicting-rules puzzles. Sophontic 124M (trained on the rule) 50 of 50, Claude Opus 5 50, Gemini 3.1 Pro 50, GPT-6 Astra 0, GPT-5.5 0](img/7-house-rule.png)
 
