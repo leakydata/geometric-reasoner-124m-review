@@ -110,10 +110,20 @@ Sophontic's own data, these puzzles included. They tie Sophontic's model. The vi
 
 ## What the video says vs. what their own papers say
 
+Sophontic numbers their papers 1 to 14 (all in the `manuscripts/` folder of [their repo](https://github.com/SophonticAI/Geometric-Reasoner-124M/tree/df9caf53b5a0f43f6fa61e9fd96b1a74fd497b60/manuscripts)).
+We quote two of them:
+
+| Number | Full title | What we quote from it |
+|---|---|---|
+| [Paper 11](https://github.com/SophonticAI/Geometric-Reasoner-124M/blob/df9caf53b5a0f43f6fa61e9fd96b1a74fd497b60/manuscripts/11.%20COMPARATIVE_BENCHMARK_REPORT.md) | Julian D. Michels, *The 124M Latent Reasoner: Comparative Benchmark Plan and Public Bench Results* (April 2026, updated May 2026) | §1.1: the scale claim "has not been empirically vouched". §2: the training method is "proprietary and held under NDA". §4.8: the public-benchmark scores (CLUTRR 0.0, LogiQA 1.0, 19.3% overall) |
+| [Paper 14](https://github.com/SophonticAI/Geometric-Reasoner-124M/blob/df9caf53b5a0f43f6fa61e9fd96b1a74fd497b60/manuscripts/14.%20Oracle-Driven%20Progressive%20Latent%20Internalisation.md) | Julian D. Michels, *Oracle-Driven Progressive Latent Internalisation: Sequential Symbolic Acquisitions, Cross-Distribution Generalisation, and Label-Policy Fusion on a 124M Substrate* (2026) | §5.1: the best public-benchmark result used an existing, published trainer with "no proprietary latent-geometry gradient" |
+
+Links point to the exact version we read, so they won't change if the files are edited later.
+
 | The video | Sophontic's own documents |
 |---|---|
 | A "tiny laptop model" against "AGI" in a "reasoning face-off" | Their own data has two giants that score a perfect 300/300 on the same puzzles: Claude Opus 5 and Gemini 3.1 Pro. The face-off used Astra (250/300). Qwen 2.5 72B (271/300) also beat Astra. |
-| "crush the giants by up to three orders of magnitude" (host) | Paper 11: the claim that it beats bigger models "has not been empirically vouched against actual standard-trained baselines at larger scales." |
+| "crush the giants by up to three orders of magnitude" (host) | [Paper 11](https://github.com/SophonticAI/Geometric-Reasoner-124M/blob/df9caf53b5a0f43f6fa61e9fd96b1a74fd497b60/manuscripts/11.%20COMPARATIVE_BENCHMARK_REPORT.md) §1.1: the claim that it beats bigger models "has not been empirically vouched against actual standard-trained baselines at larger scales." |
 | Shows a fix for "catastrophic forgetting" (Julian) | Their own data notes: "Identifying the cause would require an experiment that varies the proposed cause." |
 | "open source everything ... the entire secret sauce" (host) | Paper 11: "the precise gradient form, the geometric quantities it operates on, and the training schedule — is proprietary and held under NDA." Only the finished model was released, not how to train it. |
 | Chain-of-thought model "getting a 38%" | That's an early checkpoint. The one in their recorded comparison scored 24.6%. |
