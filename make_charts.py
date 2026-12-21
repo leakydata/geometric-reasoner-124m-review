@@ -82,7 +82,7 @@ if os.path.exists(_hint):
     import json as _j
     told = _j.load(open(_hint))["results"]["rule_stated"]["pairs_correct"]
     ax.bar(4 + w/2 + 0.01, told, w, color=AQUA, edgecolor=TXT, linewidth=1.2, hatch="//")
-    ax.text(4 + w/2 + 0.01, told / 2, f"{told}\n(told\nthe rule)", ha="center", va="center", fontsize=8.5, color=TXT,
+    ax.text(4 + w/2 + 0.01, told / 2, f"{told} when\ntold the rule\n(0 without)", ha="center", va="center", fontsize=8.5, color=TXT,
             bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none"))
 else:
     ax.text(4 + w/2 + 0.01, 1.2, "0", ha="center", fontsize=10.5)
