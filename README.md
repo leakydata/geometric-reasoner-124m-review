@@ -72,6 +72,9 @@ Told that rule, Astra scored 50 of 50 too.
 from training puzzles graded by the same answer key. Astra was never told it. Our script only got these right after we
 wrote the rule in by hand.
 
+**That's not a fair fight.** One side was trained on the rule. The other side was never given it. Every model got the
+same instructions, and none of them mentioned the rule, but only one had studied the answer key.
+
 Some big models guessed the rule: **Claude Opus 5 and Gemini 3.1 Pro both scored a perfect 300 out of 300** in
 Sophontic's own data, these puzzles included. They tie Sophontic's model. The video's face-off used Astra.
 
