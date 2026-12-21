@@ -95,8 +95,13 @@ ax.text(4, 52, "puzzles contradict\nthemselves", ha="center", fontsize=9.5, colo
 ax.set_xticks(x, fams); ax.set_ylim(0, 64); ax.set_yticks([0, 25, 50])
 ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x", colors=TXT)
 ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 1.2), ncol=2)
-save(fig, "4-astra.png", "Where puzzles have one clear answer, they tie",
-     "Hardest level: pairs (out of 50) answered correctly both ways, by puzzle type. The entire gap is one type whose puzzles contradict themselves as written. Dashed outline: Astra if told the house rule, not yet tested (models that knew the rule all scored 50).")
+_sub = ("Hardest level: pairs (out of 50) answered correctly both ways, by puzzle type. The only gap is one type whose "
+        "puzzles contradict themselves as written. Striped bar: Astra rerun with one sentence stating the house rule.")
+if not os.path.exists(_hint):
+    _sub = ("Hardest level: pairs (out of 50) answered correctly both ways, by puzzle type. The entire gap is one type whose "
+            "puzzles contradict themselves as written. Dashed outline: Astra if told the house rule, not yet tested.")
+save(fig, "4-astra.png", "Tell Astra the house rule, and they tie on everything", _sub) if os.path.exists(_hint) else \
+    save(fig, "4-astra.png", "Where puzzles have one clear answer, they tie", _sub)
 
 # 5. Public benchmarks vs their own prediction
 names = ["RuleTaker-style", "ProofWriter", "BoolQ", "LogiQA", "CLUTRR"]
@@ -126,11 +131,11 @@ hint = os.path.join(HERE, "rule_hint_results.json")
 if os.path.exists(hint):
     res = _json.load(open(hint))["results"]["rule_stated"]["pairs_correct"]
     rows.insert(4, ("GPT-6 Astra\n(told the rule)", res, ORANGE))
-fig, ax = plt.subplots(figsize=(8, 3.9)); fig.subplots_adjust(left=0.08, right=0.98, top=0.8, bottom=0.24)
+fig, ax = plt.subplots(figsize=(10, 4.2)); fig.subplots_adjust(left=0.06, right=0.99, top=0.78, bottom=0.24)
 for i, (name, v, c) in enumerate(rows):
     ax.bar(i, v, 0.5, color=c, edgecolor="white", linewidth=2)
     ax.text(i, v + 1.2, f"{v} of 50", ha="center", fontsize=10.5)
-ax.set_xticks(range(len(rows)), [r[0] for r in rows]); ax.set_ylim(0, 58); ax.set_yticks([0, 25, 50])
+ax.set_xticks(range(len(rows)), [r[0] for r in rows], fontsize=9.5); ax.set_ylim(0, 58); ax.set_yticks([0, 25, 50])
 ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x", colors=TXT)
 save(fig, "7-house-rule.png", "Know the house rule: 50 of 50. Don't know it: 0",
-     "Conflicting-rules puzzles, hardest level: pairs answered correctly both ways (out of 50). Models that know or work out the rule all score 50. From Sophontic's own data.")
+     "Conflicting-rules puzzles, hardest level: pairs answered correctly both ways (out of 50). Every model that knows or works out the rule scores 50. Orange: Astra rerun by us with the rule stated; the rest is Sophontic's own data.")

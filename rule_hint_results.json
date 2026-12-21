@@ -1,0 +1,1023 @@
+{
+ "model": "gpt-6-astra",
+ "endpoint": "https://api.openai.com/v1/chat/completions",
+ "instruction": "Answer the logic puzzle with exactly one word: True or False. Do not provide an explanation.",
+ "rule": "When rules conflict, the more specific rule wins.",
+ "seed_used": true,
+ "reasoning_effort": "medium",
+ "estimated_cost_usd": 1.6,
+ "results": {
+  "rule_stated": {
+   "pairs_correct": 50,
+   "of": 50,
+   "rows": [
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0002",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0057",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0063",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0108",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0117",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0118",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0122",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0180",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0202",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0209",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0211",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0227",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0250",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0279",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0292",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0306",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0343",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0364",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0369",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0469",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0473",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0516",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0555",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0624",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0631",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0685",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0714",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0723",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0758",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0761",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0791",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0905",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0934",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0982",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0990",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1002",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1081",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1092",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1107",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1123",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1125",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1135",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1137",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1152",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1171",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1200",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1267",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1275",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1286",
+     "original": "False",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": true
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1299",
+     "original": "True",
+     "perturbed": "False",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": true
+    }
+   ]
+  },
+  "as_published": {
+   "pairs_correct": 0,
+   "of": 50,
+   "rows": [
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0002",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0057",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0063",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0108",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0117",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0118",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0122",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0180",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0202",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0209",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0211",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0227",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0250",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0279",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0292",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0306",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0343",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0364",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0369",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0469",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0473",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0516",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0555",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0624",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0631",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0685",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0714",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0723",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0758",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0761",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0791",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0905",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0934",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0982",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-0990",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1002",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1081",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1092",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1107",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1123",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1125",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1135",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1137",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1152",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1171",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1200",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1267",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1275",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1286",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "False",
+      "True"
+     ],
+     "pair_correct": false
+    },
+    {
+     "pair_id": "minibench-l10-d2-flip-eval-di-d2-1299",
+     "original": "True",
+     "perturbed": "True",
+     "gold": [
+      "True",
+      "False"
+     ],
+     "pair_correct": false
+    }
+   ]
+  }
+ }
+}

@@ -54,18 +54,19 @@ print at the bottom.)
 
 ![Diagram: Alex is a yask and a narf. "Yasks are shy" says Alex is shy; "Narfs are not shy" and "Things that are both are not shy" say he isn't. That is a contradiction with no correct answer in plain logic. The answer key's hidden rule is "the more specific rule wins". Astra was never told it and scored 0 of 50; the Sophontic model was trained on puzzles graded by that key and scored 50 of 50.](img/6-contradiction.png)
 
-![Bar chart: Sophontic and Astra both score 50 of 50 on five puzzle types; on conflicting rules Sophontic 50, Astra 0, with a dashed outline at 50 marking Astra if told the house rule, not yet tested](img/4-astra.png)
+![Bar chart: Sophontic and Astra both score 50 of 50 on all six puzzle types once Astra is told the house rule; without it Astra scores 0 on conflicting rules](img/4-astra.png)
 
-The dashed outline is a prediction, not a measurement: every model in their data that knew the rule scored 50, but
-Astra hasn't been rerun with the rule yet. [`test_rule_hint.py`](test_rule_hint.py) does that, and the chart replaces the
-outline with the real result.
+**We tested it.** We reran GPT-6 Astra on the same 50 conflicting-rules pairs with one extra sentence in the
+instructions: *"When rules conflict, the more specific rule wins."* Astra scored **50 of 50**. Run exactly as Sophontic
+ran it, it scored 0 of 50, answering "True" every time, the same as in their data. One sentence closes the entire gap.
+Cost: about $1.60. Every answer is in [`rule_hint_results.json`](rule_hint_results.json); rerun it with
+[`test_rule_hint.py`](test_rule_hint.py).
 
-![Bar chart: conflicting-rules puzzles. Sophontic 124M (trained on the rule) 50 of 50, Claude Opus 5 50, Gemini 3.1 Pro 50, GPT-6 Astra 0, GPT-5.5 0](img/7-house-rule.png)
+![Bar chart: conflicting-rules puzzles. Sophontic 124M (trained on the rule) 50 of 50, Claude Opus 5 50, Gemini 3.1 Pro 50, GPT-6 Astra not told the rule 0, GPT-6 Astra told the rule 50, GPT-5.5 0](img/7-house-rule.png)
 
 The house rule is simple: in all 1,000 conflicting-rules questions in their test, the right answer is whatever the
 "things that are both..." sentence says. Know that, and you score 50 of 50. Don't, and you score 0.
-[`test_rule_hint.py`](test_rule_hint.py) reruns Astra with that one rule added to the instructions, for anyone with an
-OpenRouter key.
+Told that rule, Astra scored 50 of 50 too.
 
 "The more specific rule wins" is a reasonable convention, but these puzzles never state it. Sophontic's model learned it
 from training puzzles graded by the same answer key. Astra was never told it. Our script only got these right after we
