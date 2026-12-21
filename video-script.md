@@ -106,6 +106,9 @@ The answer key gets one by using a hidden house rule: the more specific rule win
 Sophontic's model was trained on puzzles like these, graded by that same answer key. Of course it knows the house
 rule. Astra was never told it, and answered "True" every time.
 
+That's not a fair fight. One side was trained on the rule. The other side was never given it. Every model got the
+same instructions, and none of them mentioned the rule, but only one had studied the answer key.
+
 [SCREEN: README chart 1, Claude Opus 5 and Gemini 3.1 Pro at 100%]
 
 And here's what the video didn't show you. In Sophontic's own data, two other giants, Claude Opus 5 and Gemini 3.1 Pro,
