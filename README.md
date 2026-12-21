@@ -5,6 +5,10 @@ a laptop beat GPT-6 Astra at reasoning, and that this is a new paradigm in AI. S
 data and 14 papers ([their repo](https://github.com/SophonticAI/Geometric-Reasoner-124M)). We downloaded all of it
 and tested it. Everything below can be rerun by anyone.
 
+**Watch the video version (8 min):**
+
+[![It didn't beat GPT-6 Astra. I tested it.](https://img.youtube.com/vi/dMkphR_7OhY/maxresdefault.jpg)](https://youtu.be/dMkphR_7OhY)
+
 ## In 30 seconds
 
 - ✅ **Sophontic's model is real and works on its own test.** It scores 100%, including on new puzzles it never saw.
