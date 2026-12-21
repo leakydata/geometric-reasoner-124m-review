@@ -52,23 +52,16 @@ print at the bottom.)
 > perfect 50 out of 50 each. Astra's entire loss is one puzzle type whose questions **contradict themselves as
 > written** and have no correct answer in plain logic. The answer key depends on a rule the puzzles never state.
 
+![Diagram: Alex is a yask and a narf. "Yasks are shy" says Alex is shy; "Narfs are not shy" and "Things that are both are not shy" say he isn't. That is a contradiction with no correct answer in plain logic. The answer key's hidden rule is "the more specific rule wins". Astra was never told it and scored 0 of 50; the Sophontic model was trained on puzzles graded by that key and scored 50 of 50.](img/6-contradiction.png)
+
 ![Bar chart: Sophontic and Astra both score 50 of 50 on five puzzle types; on conflicting rules Sophontic 50, Astra 0](img/4-astra.png)
 
-On five of the six puzzle types, both scored a perfect 50 out of 50. The whole difference is the "conflicting rules"
-type, which looks like this:
+"The more specific rule wins" is a reasonable convention, but these puzzles never state it. Sophontic's model learned it
+from training puzzles graded by the same answer key. Astra was never told it. Our script only got these right after we
+wrote the rule in by hand.
 
-> *Yasks are shy. Narfs are not shy. Things that are both yasks and narfs are not shy. Alex is a yask. Alex is a narf.
-> True or false: Alex is shy.*
-
-Read literally, this contradicts itself. "Yasks are shy" means every yask, so Alex is shy, and the other two rules say
-he isn't. In ordinary logic there's no single right answer. The answer key assumes "yasks are shy" really means
-"usually shy", and that the more specific rule wins. That's a reasonable convention, but the puzzles never say so.
-
-Sophontic's model was trained on that convention. Astra wasn't told it, and answered "True" every time. Our script
-only got these right after we wrote the convention in by hand.
-
-Other big models in Sophontic's own data worked the convention out: **Claude Opus 5 and Gemini 3.1 Pro both scored a
-perfect 300 out of 300**, these puzzles included. They tie the small model. The video's face-off used Astra.
+Some big models guessed the rule: **Claude Opus 5 and Gemini 3.1 Pro both scored a perfect 300 out of 300** in
+Sophontic's own data, these puzzles included. They tie the small model. The video's face-off used Astra.
 
 **So the small model didn't out-reason Astra. It knew a house rule that Astra was never told.**
 
