@@ -1,207 +1,188 @@
-# The Geometric Reasoner, checked claim by claim
+# Does Sophontic's "Geometric Reasoner" live up to the video?
 
-The video "ASTRA-6 Crushed By Laptop (Geometric Reasoning Demo)" presents Sophontic's 124M-parameter
-"Geometric Reasoner" as a new paradigm in AI. This document lists the claims made in that video and checks
-each one against the released repository
-([SophonticAI/Geometric-Reasoner-124M](https://github.com/SophonticAI/Geometric-Reasoner-124M)), prior
-published work, and experiments anyone can rerun with the code here.
+The video ["ASTRA-6 Crushed By Laptop"](https://www.youtube.com/watch?v=DiklpJYqHH8) says a tiny AI model running on
+a laptop beat GPT-6 Astra at reasoning, and that this is a new paradigm in AI. Sophontic released the model, the test
+data and 14 papers ([their repo](https://github.com/SophonticAI/Geometric-Reasoner-124M)). We downloaded all of it
+and tested it. Everything below can be rerun by anyone.
 
-Quotes are from an auto-generated transcript and may contain transcription errors. Each is attributed to
-the host or to Julian Michels where the transcript makes that clear.
+## In 30 seconds
 
-## Summary
+- ✅ **The model is real and works on its own test.** It scores 100%, including on new puzzles it never saw.
+- ⚠️ **An 80-line Python script with no AI also scores 100%.** So the test can't show anything special.
+- ⚠️ **Astra "lost" on one puzzle type** whose right answer depends on a rule the puzzles never state.
+- ❌ **The secret ingredient is secret.** Their papers say the training method is "proprietary and held under NDA".
+  Nobody can check the main claim.
+- ❌ **The video says things their own papers contradict**, and leaves out the model's weak scores on public tests.
 
-- **The model works on its benchmark.** It scores 100% on the 3,000 recorded pairs and 100% on 720 fresh pairs
-  we generated with their own generator. That part is real.
-- **An 80-line Python script also scores 100% on both.** A perfect score on this benchmark does not
-  distinguish a new kind of reasoning from a model that has learned the benchmark's format.
-- **The video claims more than the repository does.** Their own papers say the scale claim is untested, say the
-  forgetting explanation has not been established, and say the mechanisms remain proprietary. The video says the
-  model crushes giants, demonstrates a fix for catastrophic forgetting, and that "the entire secret sauce" is
-  open source.
-- **The headline Astra loss rests on one task family with an unstated rule.** Astra scored 50/50 on five families
-  and 0/50 on D2, where the correct answers depend on an override convention the prompts never state.
-- **The model has a measurable blind spot.** Shuffle the premise order and its accuracy on ordering puzzles drops
-  from 100% to 22-40%.
-- **The training method is secret.** Their papers say the gradient, the quantities it acts on and the schedule
-  are "proprietary and held under NDA". Their own Paper 14 reports a strong result from an existing published method
-  without that gradient.
-- **The larger claims are untested.** Geometry as the explanation, AI safety, ethics emerging from structure and
-  the unity of language, mathematics and cognition are not measured by anything in the demo.
+## The test is a logic puzzle a calculator can solve
 
-## The video against their own repository
+Every question on their test looks like this:
 
-These are the cases where the video's claim goes beyond what Sophontic's own documents say.
+> *Vorks are nurks. Nurks are opaque. Sam is a vork. **True or false:** Sam is opaque.*
 
-| The video says | Their repository says |
+Then one fact is changed ("Nurks are **not** opaque"), and the answer should flip. They call this the "flip test".
+Getting both right is a "strict flip".
+
+These puzzles follow fixed rules, so ordinary code can solve them exactly. [`solver.py`](solver.py) does, in 80 lines.
+
+![Score chart: Sophontic model 100%, 80-line script 100%, GPT-6 Astra 83.3%, COCONUT 60.5%, chain-of-thought 24.6%, plain GPT-2 1%](img/1-scores.png)
+
+Small AI models learning this kind of puzzle isn't new either. [RuleTaker](https://arxiv.org/pdf/2002.05867) did it in
+2020, and [COCONUT](https://arxiv.org/html/2412.06769) trained the same-sized GPT-2 on
+[ProntoQA](https://github.com/asaparov/prontoqa), the test this one is based on.
+
+## Where each one breaks
+
+We rewrote the same puzzles without changing any answers: facts in a different order, and rules in different words
+("Every vork is a bork" → "If something is a vork, then it is a bork").
+
+![Bar chart: original wording model 100% script 100%; facts reordered model 88% script 100%; reworded model 96% script 2%; both model 82% script 2%](img/2-rewording.png)
+
+- **The model handles new wording better than the script.** The script only knows the sentence patterns it was written
+  for, and only got back to 100% after we added two new patterns. That's a fair point in the model's favour.
+- **The model fails when facts are shuffled, on one puzzle type.** On "heavier than" ordering puzzles it drops from
+  100% to about 30%. The script doesn't care about order.
+
+![Bar chart: with shuffled facts the model stays at 100% on five puzzle types and drops to 30% on ordering puzzles](img/3-shuffle.png)
+
+That's what a well-trained specialist looks like: it learned its training format very well, including the usual order
+of the facts.
+
+## Why Astra "lost"
+
+![Bar chart: Astra scored 50 of 50 on five puzzle types and 0 of 50 on conflicting rules](img/4-astra.png)
+
+The "conflicting rules" puzzles say things like:
+
+> *Yasks are shy. Narfs are not shy. Things that are both yasks and narfs are not shy. Alex is a yask. Alex is a narf.
+> True or false: Alex is shy.*
+
+The first two rules contradict each other for Alex. The "right" answer assumes the more specific rule wins, but the
+puzzle never says so. The small model was trained on that convention; Astra wasn't. Astra answered "True" to every one
+of these, and our script only got them right after we wrote that convention in by hand.
+
+## What the video says vs. what their own papers say
+
+| The video | Sophontic's own documents |
 |---|---|
-| "allowing a small laptop to crush the giants by up to three orders of magnitude" (host); "outperforming some of these giants by orders of magnitude" (host) | Paper 11: the central capability claim that the model beats conventional training at multiples of its size "has not been empirically vouched against actual standard-trained baselines at larger scales." The API comparison that followed sets a model trained on MiniBench against general models that were not. |
-| Catastrophic forgetting: "this initial experiment ... is a first public demonstration [of] that fact" (Julian) | The CoT trajectory note in the demo data: "These checkpoints show when the scores changed. Identifying the cause would require an experiment that varies the proposed cause." |
-| "we've decided to open source everything, the geometric reasoner, the weights, and the entire secret sauce of how this works" (host) | `docs/provenance.md`: "the mechanisms remain proprietary at this time." `docs/public_disclosure_boundary.md` excludes "proprietary corpus-shaping / naturalization search engines and internal training cluster runbooks". The release is inference-only. Julian in the same video: "I'm somewhat cagey about the mechanisms." |
-| The model shows reasoning that the industry says is impossible at this size | Paper 11 reports the same model on public benchmarks (Run 1): CLUTRR 0.0% flip, LogiQA 1.0%, BoolQ 20.0%, ProofWriter 32.0%, RuleTaker-equivalent 43.5%, 19.3% overall. Every one is below the paper's own prediction. The video does not mention them. |
-| Chain-of-thought control "getting a 38%" (host) | 38.00% is the step-250 CoT checkpoint. The repo's recorded comparison uses the step-1000 checkpoint, which scored 24.63%. Its best retained checkpoint scored 41.70%. |
-| CoT and Sophontic "received the same amount of training on the same data set" (Julian) | Not documented. Paper 10 says the Sophontic checkpoint (Phase 4b step 1000) was launched from Phase 4a step 2500, which built on Phase 3a step 3500. The CoT checkpoint is described as "stage3 ... step 1000". The repo does not show the two budgets are equal. |
+| "crush the giants by up to three orders of magnitude" (host) | Paper 11: the claim that it beats bigger models "has not been empirically vouched against actual standard-trained baselines at larger scales." |
+| Shows a fix for "catastrophic forgetting" (Julian) | Their own data notes: "Identifying the cause would require an experiment that varies the proposed cause." |
+| "open source everything ... the entire secret sauce" (host) | Paper 11: "the precise gradient form, the geometric quantities it operates on, and the training schedule — is proprietary and held under NDA." Only the finished model was released, not how to train it. |
+| Chain-of-thought model "getting a 38%" | That's an early checkpoint. The one in their recorded comparison scored 24.6%. |
+| All models had "the same amount of training on the same data" | Not documented. Their model was built in several training stages; the repo doesn't show the budgets match. |
+| Small models can't reason below "70 billion parameters" | False for this kind of task (RuleTaker, COCONUT above), and an 80-line script needs zero parameters. |
+| The flip test is something Sophontic "coined" | The name is theirs. The method is years old: [contrast sets](https://aclanthology.org/2020.findings-emnlp.117/), [counterfactual data](https://arxiv.org/abs/1909.12434), [CheckList](https://aclanthology.org/2020.acl-main.442/) (all 2020). |
+| Not mentioned | Their public-benchmark scores, below: |
 
-## How the model was trained is not disclosed
+![Bar chart: public benchmark flip scores against their own predictions. RuleTaker-style 43.5% (predicted 60%+), ProofWriter 32% (60%+), BoolQ 20% (40%+), LogiQA 1% (30%+), CLUTRR 0% (70%+)](img/5-public.png)
 
-The papers describe the data, the curriculum stages, the step counts and the model layout (GPT-2 with four latent
-positions and an MLP readout). They do not describe the part they say makes it work:
+## The secret ingredient
 
-- Paper 11: the training intervention is "a novel training gradient that operates on the geometry of the latent
-  residual stream ... Specific details of this mechanism are proprietary."
-- Paper 11: "Specific implementation — the precise gradient form, the geometric quantities it operates on, and
-  the training schedule — is proprietary and held under NDA."
-- The release contains inference code and weights only. No training code is included.
+The papers describe the data and the model's layout, but not the part they say makes it work: a "novel training
+gradient that operates on the geometry of the latent residual stream ... Specific details of this mechanism are
+proprietary." You can test the finished model, as we did. You can't test the method.
 
-So the central claim, that this training method produces reasoning other methods do not, cannot be reproduced or
-checked by anyone outside Sophontic. The weights can be tested, which is what this repo does. The method cannot.
+Their own later paper points away from it. Paper 14 (§5.1) reports that an existing, published training method, with
+"no proprietary latent-geometry gradient", reached top scores on a public logic test once it was given better training
+data. They call their earlier ceiling "a missed-mechanism artifact". In their own account, the data did the work.
 
-Their own later results point away from the secret gradient. Paper 14 (§5.1) reports that "the unmodified Hao
-`coconut-official` staged-curriculum trainer ... (no MLP readout, no proprietary latent-geometry gradient); base
-GPT-2-124M", trained on a symbolically generated RuleTaker curriculum, "reaches and holds a saturated strict-pair-flip
-plateau where Run-1's answer-only training plateaued at ~19%." The paper calls the earlier ceiling "a
-missed-mechanism artifact". In their own account, the jump came from the training data having proof steps, using an
-existing published method. We have not compared every training arm in Paper 14, so we do not claim the gradient
-adds nothing. The paper does not show that it adds something.
+**Is it just a fine-tuned GPT-2?** Yes, and it's a real neural network. Every layer differs from the original GPT-2 by
+about 16-17%, and damaging the weights destroys the answers (100% → 0%), so there's no hidden script
+([`check_weights.py`](check_weights.py)). What the weights can't tell anyone is how they were trained. Only the secret
+method could answer that.
 
-Paper 11 also lists an unmodified COCONUT baseline as future work, because it "would isolate the 124M latent
-reasoner's specific contribution". The demo's COCONUT condition is a checkpoint named "stage1-L1-L2-resume01, step
-3500". We could not find documentation of what that stage covered, so we make no claim about it.
+## Decoding the big words
+
+| Word in the video | What it means | What it does *not* prove |
+|---|---|---|
+| **Latent space** | The model's internal numbers between input and output. Every neural network has one. | That anything unusual happens in it. |
+| **Geometry / geometric reasoning** | Patterns in those internal numbers. | The demo never measures them. It only checks answers. |
+| **Flip rate / perturbation paradigm** | Change one fact, see if the answer changes. | That it's new (see 2020 papers above) or that passing it means deep reasoning. |
+| **Held out** | Test questions the model didn't train on. | They come from the same puzzle generator, so they're new copies of familiar puzzles. |
+| **Overfitting** | Learning the test instead of the skill. | Held-out questions don't rule it out (see the shuffle chart). |
+| **Catastrophic forgetting** | Learning something new makes a model lose old skills. | No experiment in the video tests a fix. |
+| **Cryptographically secured** | The test file has a fingerprint (hash), so changes would show. | Nothing about how hard or fair the test is. |
+| **Paradigm shift** | A change in how a whole field works. | A claim, not a result. It needs evidence others can reproduce. |
+
+## "The critics are biased"
+
+The video says experts dismiss every breakthrough to protect their careers, calls them "the priesthood", and says
+skeptics will doubt it "until the machine exists in their grocery store". Some breakthroughs were dismissed at first.
+So were many claims that turned out wrong. Being dismissed doesn't tell you which one this is. Evidence does, and
+everything here can be rerun. If we got something wrong,
+[open an issue](https://github.com/leakydata/geometric-reasoner-124m-review/issues) with the evidence and we'll fix it.
 
 ## Conclusions
 
-What the evidence above supports:
+**The evidence supports:**
+1. The test result isn't evidence of a new kind of reasoning. A short script matches it.
+2. The central claim can't be checked, because the training method is secret.
+3. The video claims more than the papers do, and leaves out the weak public-test results.
+4. Their own later work credits the training data and an existing method, not the secret gradient.
+5. The talk about biased critics is not evidence.
 
-1. **The MiniBench result is not evidence of a new kind of reasoning.** A short symbolic script matches it, and small
-   models were already known to learn this task type.
-2. **The central claim cannot be checked.** The training method is "proprietary and held under NDA". A claimed new
-   paradigm whose method is secret is not an established scientific result.
-3. **The public presentation claims more than the papers do.** The scale, forgetting and "open source everything"
-   claims are each contradicted by Sophontic's own documents, and the weak public-benchmark results are not mentioned.
-4. **Their own later work credits the data, not the secret method.** Paper 14 reports the strong RuleTaker result
-   from an existing published trainer without the proprietary gradient.
-5. **The rhetoric about critics is not evidence.** It labels disagreement as bias in advance.
+**It does not support:**
+- That the model doesn't work. On its own test, it does.
+- That the papers are careless throughout. They report bad results plainly and release their test data with hashes.
+- Anything about the authors' motives. This is about claims and evidence.
 
-What it does not support:
+<details>
+<summary><b>Every claim in the video, with a verdict</b></summary>
 
-- That the model does not work. On its own benchmark it does, including on fresh items.
-- That the papers are careless throughout. They report negative results plainly ("substantially below prediction"),
-  include preregistration material, and release their evaluation data with hashes.
-- Anything about the authors' motives or knowledge. This review is about claims and evidence.
+| Claim | Verdict |
+|---|---|
+| 100% strict flip on their test | True (recorded 3,000/3,000; we got 720/720 on new puzzles) |
+| Beats Astra on flip rate at the hardest level | True, narrowly: 300/300 vs 250/300, all from one puzzle type |
+| Small models can't reason below ~70B parameters | False for this task type |
+| Standard tests have no flip test; Sophontic coined it | False as a claim of novelty |
+| Crushes giants "by up to three orders of magnitude" | Contradicted by their own Paper 11 |
+| Demonstrates a fix for catastrophic forgetting | Contradicted by their own data notes |
+| Everything is open source, "the entire secret sauce" | Contradicted by their own Paper 11 and `docs/provenance.md` |
+| All models had the same training | Not shown |
+| The model absorbed reasoning "at 100% fidelity" | Overstated: 82% with rewording and shuffling, ~30% on shuffled ordering puzzles |
+| Held-out questions rule out overfitting | Overstated: same generator, and the shuffle result shows format dependence |
+| Industry reasoning tests "are stupid" (car-wash example) | Not relevant: their test has no common-sense questions, and the model failed the ones we tried |
+| The test is "cryptographically secured" | True, but it only proves the file wasn't changed |
+| Explained by geometry in the latent space | Untested by the demo |
+| Shapes in the data and shapes in the model are "one and the same" | Untested |
+| "The final answer to the AI safety threat" (host); ethics grows from learned structure (Julian) | Untested; Julian calls it "a hypothesis" |
+| Symbolism, maths, language and cognition "are all the same thing, the latent space" | Not testable as stated |
+| Labs' AIs "forming plots", a "psyop" against critics | Outside this review |
 
-## Is it a real neural network, or a fine-tuned GPT-2?
+Quotes are from an auto-generated transcript and may have small errors.
+</details>
 
-Both. [`check_weights.py`](check_weights.py) shows:
+<details>
+<summary><b>Limits of our own tests</b></summary>
 
-- The inference code is short and readable. Each answer is the highest-scoring token from the network's output.
-  The only regex in the path is in the tokenizer. There is no hidden solver.
-- Every transformer layer differs from the original GPT-2 by about 16-17% (relative weight change). No tensor is
-  unchanged. It is GPT-2 124M with all layers further trained, as their papers say.
-- Damaging the weights damages the answers. Accuracy on 1,440 fresh prompts: 100% as released, 100% with small
-  noise (5% of weight scale), about 98% with 20% (it varies with the random noise), 0% with 50%. Resetting the transformer layers to the original GPT-2
-  also gives 0%. At 0% the model no longer outputs True/False at all.
+- `solver.py` was fixed against their 3,000 recorded puzzles, including the conflicting-rules convention, so its
+  score there is tuned. The 720 new puzzles are the fairer test, but they use the same puzzle grammar.
+- We wrote the rewordings ourselves. Two kinds of change are not a full robustness test.
+- The shuffle result shows the model depends on fact order for ordering puzzles. It doesn't show why. Paper 11 says
+  training shuffled facts at some levels; we don't know if that included ordering puzzles.
+- We haven't compared every training setup in Paper 14, so we don't claim the secret gradient adds nothing, only that
+  the papers don't show it adds something.
+- Their COCONUT comparison model is a checkpoint named "stage1-L1-L2, step 3500". We couldn't find what that stage
+  covered, so we make no claim about it.
+- Not evaluated: the maths in Papers 2-3, 5, 7-10, 12-14; the chain-of-thought and COCONUT models (Apple-only); the
+  training data (not released); Sophontic's other videos.
+</details>
 
-What the weights cannot tell us is how they were trained. A model trained with the proprietary gradient and a model
-fine-tuned in an ordinary way would look the same from here. That question can only be answered with the training
-method, which is not released.
-
-## What we measured
-
-Pair-flip rate means both versions of a pair are answered correctly. All 720 pairs are fresh items from their
-generator (seed 2026, levels L1/L3/L5). Every rewrite keeps the correct answer the same.
-
-| Condition | 124M model | Solver v1 (unchanged) | Solver v2 (+2 regexes) |
-|---|---|---|---|
-| Original wording | 100% | 100% | 100% |
-| Premises shuffled | 88% | 100% | 100% |
-| Rules reworded | 96% | 1.9% | 100% |
-| Shuffled + reworded | ~82% | 1.9% | 100% |
-
-Under shuffling, five families stay at 100%. **C4 (ordering puzzles) drops to ~30%** (L1 28%, L3 40%, L5 22%).
-
-Limits of our own work:
-- `solver.py` was fixed against the 3,000 recorded items, including the D2 override rule, so its score there is
-  tuned. The fresh 720 are the fairer test, but they share the generator's grammar.
-- Solver v1 collapses on reworded rules. Solver v2 only recovers because we added two regexes after seeing the new
-  phrasing. On rewording, the model is genuinely more flexible than a hand-written parser.
-- We wrote the rewrites ourselves. Two phrasing changes are not a general robustness test.
-- The C4 result shows the model depends on premise order. It does not show why. Paper 11 says training shuffled
-  premises at L2-L4; we do not know whether that covered C4.
-
-## Claims, checked
-
-Verdicts: **True**, **False**, **Contradicted by their own repo**, **Overstated**, **Untested** (the demo does not
-measure it), **Not testable** (no possible result would count against it).
-
-| Claim | Verdict | Evidence |
-|---|---|---|
-| The 124M model scores 100% strict-flip on MiniBench | True | 3,000/3,000 recorded; we reproduced 120/120 archived events and 720/720 fresh pairs. |
-| It beats GPT-6 Astra on flip rate at L10 | True, narrowly | 300/300 against 250/300. The whole gap is D2 (see below). |
-| Small models cannot reason; "reasoning is not going to develop at all under 70 billion parameters"; "I've proven that wrong" | False for this task type | RuleTaker ([Clark et al., 2020](https://arxiv.org/pdf/2002.05867)) trained transformers to ~99% on synthetic rule reasoning. COCONUT ([Hao et al., 2024](https://arxiv.org/html/2412.06769)) trained GPT-2 124M on ProntoQA and ProsQA, the benchmarks MiniBench is based on. Our solver needs no parameters at all. |
-| "Those industry standard benchmarks do not have flip rates"; the perturbation paradigm is something "Sophontic coined" | False as a claim of novelty | Minimal edits that flip the label, scored for consistency, are established: [contrast sets (Gardner et al., 2020)](https://aclanthology.org/2020.findings-emnlp.117/), [counterfactually-augmented data (Kaushik et al., 2020)](https://arxiv.org/abs/1909.12434), [CheckList (Ribeiro et al., 2020)](https://aclanthology.org/2020.acl-main.442/). The name is Sophontic's; the method is not new. ProntoQA itself has no flip pairs, which is true. |
-| Crushes giants "by up to three orders of magnitude" | Contradicted by their own repo | See the table above. A trained specialist beating untrained generalists on the specialist's own task is the expected result. |
-| Demonstrates a fix for catastrophic forgetting | Contradicted by their own repo | See the table above. No forgetting experiment appears in the video. |
-| Everything is open source, including "the entire secret sauce" | Contradicted by their own repo | See the table above. |
-| CoT and Sophontic had the same training | Not shown | See the table above. |
-| The model absorbed reasoning "at 100% fidelity" | Overstated | 100% in the training format; ~82% with shuffle and rewording; ~30% on shuffled ordering puzzles. |
-| Held-out items rule out overfitting | Overstated | The items are unseen but come from the same generator and templates. The C4 shuffle result shows format dependence. |
-| Industry reasoning evaluations "are stupid"; the car-wash failure shows it | Not relevant | The car-wash example is a commonsense failure. MiniBench contains no commonsense questions, and the model failed both real-world questions we tried. |
-| The test curriculum is "cryptographically secured" | True but beside the point | SHA-256 hashes prove the file was not altered. They say nothing about difficulty or novelty. |
-| The result is explained by geometry in the latent space | Untested | The demo measures answers, not internal structure. We did not evaluate the geometry papers (2, 3, 7). |
-| "The shape of the structures in the data and the shape of the structures in the model are ultimately one and the same" | Untested | No measurement in the video addresses it. |
-| Geometric reasoning is "the final answer to the AI safety threat" (host); ethics emerges from learned reasoning structure (Julian) | Untested | Nothing in MiniBench measures safety. Julian calls the ethics point "a hypothesis". |
-| Symbolism, mathematics, semantics, language and cognition "are all the same thing, the latent space" | Not testable as stated | No result is specified that would count against it. |
-
-### D2: why Astra's zero is not what it looks like
-
-D2 prompts contain a conflict, for example:
-
-> Yasks are shy. Narfs are not shy. Things that are both yasks and narfs are not shy. ... Alex is a yask. Alex is a narf. True or false: Alex is shy.
-
-Read as classical logic, these premises contradict each other. The gold answer requires that the more specific rule
-wins, and the prompt never says so. Our solver only reached 100% on D2 after we hard-coded that rule. Astra answered
-"True" on all 100 D2 answers. Because the gold answers are half True and half False, that scores 0 of 50 pairs.
-Astra scored 50 of 50 on each of the other five families. This fits Astra not applying an unstated convention that
-the 124M model was trained on. We cannot see Astra's reasoning.
-
-## How the argument is protected from criticism
-
-Several statements in the video are not claims about the model. They are claims about critics, and they work the
-same way whatever the evidence shows:
-
-- "Every significant breakthrough ... has started as something that 90% of the so-called expert community is going
-  to dismiss as a hoax." Some breakthroughs were dismissed at first. So were many claims that turned out to be
-  wrong. Being dismissed does not distinguish the two.
-- Skeptics "will continue to say that until the machine exists in their grocery store," and they hold their view
-  "because their entire careers and livelihoods are wrapped up in a paradigm that it threatens." This explains in
-  advance why any criticism should be discounted, before hearing it.
-- "The priesthood is in disbelief." "Reductionists ... are wrong. They're wrong." These are assertions with no
-  evidence attached.
-
-None of these is evidence for or against the model. The evidence is in the tables above, and it can be rerun.
-
-## What we did not evaluate
-
-- Papers 2-3, 5, 7-10, 12-14 (geometry, free energy, readout, QSD). We make no claim about their mathematics.
-- The CoT and COCONUT comparison models, which run only on Apple MLX.
-- The training data, which is not released.
-- Claims in Sophontic's other videos.
-
-## Reproduce
+<details>
+<summary><b>Run it yourself</b></summary>
 
 ```bash
 git clone https://github.com/SophonticAI/Geometric-Reasoner-124M && cd Geometric-Reasoner-124M
 python3 demo/models/download.py sophontic
-uv venv --python 3.12 .venv-pytorch && uv pip install --python .venv-pytorch/bin/python -r demo/models/pytorch/requirements-lock.txt
-.venv-pytorch/bin/python /path/to/this/repo/evaluate.py --repo . --device cpu
+uv venv --python 3.12 .venv-pytorch
+uv pip install --python .venv-pytorch/bin/python -r demo/models/pytorch/requirements-lock.txt
+.venv-pytorch/bin/python /path/to/this/repo/evaluate.py --repo . --device cpu        # scores + rewording tests
+.venv-pytorch/bin/python /path/to/this/repo/check_weights.py --repo . --device cpu   # weight checks
 ```
 
-`evaluate.py` imports their MiniBench generator directly, so the QSD package is not needed. `--device cuda` needs our
-small patch to `sophontic_geometric_reasoning.py`; on an unmodified checkout use `--device cpu`. Expect about one
-point of run-to-run variation.
-
-## Notes
-
-- Recorded MiniBench data is under Sophontic's data-reuse terms: evaluation and aggregate results are allowed with
-  citation, and training use needs permission. This repo ships no recorded data. Cite: Michels, MiniBench.
-- Corrections are welcome. If a verdict is wrong, open an issue with the evidence and it will be fixed.
+- `evaluate.py` uses their own puzzle generator, so no extra packages are needed. Expect about one point of
+  run-to-run variation.
+- `--device cuda` needs a small local patch to their inference script; on an unmodified copy use `--device cpu`.
+- Their recorded test data is under their reuse terms (evaluation and published totals allowed with citation;
+  training use needs permission). This repo ships none of it. Cite: Michels, MiniBench.
+</details>
