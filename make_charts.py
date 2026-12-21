@@ -101,3 +101,24 @@ ax.xaxis.grid(True, color=GRID, linewidth=0.8); base(ax)
 save(fig, "5-public.png", "On real-world tests, it falls well short of their own predictions",
      "Their Paper 11, public benchmarks: flip score (bars) against the paper's own prediction (dashed line, low end)")
 print("ok")
+
+# 7. Conflicting-rules puzzles: knowing the house rule is the whole difference
+import json as _json
+HERE = os.path.dirname(os.path.abspath(__file__))
+rows = [("Sophontic 124M\n(trained on the rule)", 50, BLUE),
+        ("Claude Opus 5\n(worked it out)", 50, BLUE),
+        ("Gemini 3.1 Pro\n(worked it out)", 50, BLUE),
+        ("GPT-6 Astra\n(not told the rule)", 0, BLUE),
+        ("GPT-5.5\n(not told the rule)", 0, BLUE)]
+hint = os.path.join(HERE, "rule_hint_results.json")
+if os.path.exists(hint):
+    res = _json.load(open(hint))["results"]["rule_stated"]["pairs_correct"]
+    rows.insert(4, ("GPT-6 Astra\n(told the rule)", res, ORANGE))
+fig, ax = plt.subplots(figsize=(8, 3.9)); fig.subplots_adjust(left=0.08, right=0.98, top=0.8, bottom=0.24)
+for i, (name, v, c) in enumerate(rows):
+    ax.bar(i, v, 0.5, color=c, edgecolor="white", linewidth=2)
+    ax.text(i, v + 1.2, f"{v} of 50", ha="center", fontsize=10.5)
+ax.set_xticks(range(len(rows)), [r[0] for r in rows]); ax.set_ylim(0, 58); ax.set_yticks([0, 25, 50])
+ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x", colors=TXT)
+save(fig, "7-house-rule.png", "Know the house rule: 50 of 50. Don't know it: 0",
+     "Conflicting-rules puzzles, hardest level: pairs answered correctly both ways (out of 50). Models that know or work out the rule all score 50. From Sophontic's own data.")

@@ -56,6 +56,13 @@ print at the bottom.)
 
 ![Bar chart: Sophontic and Astra both score 50 of 50 on five puzzle types; on conflicting rules Sophontic 50, Astra 0](img/4-astra.png)
 
+![Bar chart: conflicting-rules puzzles. Sophontic 124M (trained on the rule) 50 of 50, Claude Opus 5 50, Gemini 3.1 Pro 50, GPT-6 Astra 0, GPT-5.5 0](img/7-house-rule.png)
+
+The house rule is simple: in all 1,000 conflicting-rules questions in their test, the right answer is whatever the
+"things that are both..." sentence says. Know that, and you score 50 of 50. Don't, and you score 0.
+[`test_rule_hint.py`](test_rule_hint.py) reruns Astra with that one rule added to the instructions, for anyone with an
+OpenRouter key.
+
 "The more specific rule wins" is a reasonable convention, but these puzzles never state it. Sophontic's model learned it
 from training puzzles graded by the same answer key. Astra was never told it. Our script only got these right after we
 wrote the rule in by hand.
