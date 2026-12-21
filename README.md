@@ -1,20 +1,20 @@
 # Does Sophontic's "Geometric Reasoner" live up to the video?
 
 The video ["ASTRA-6 Crushed By Laptop"](https://www.youtube.com/watch?v=DiklpJYqHH8) says a tiny AI model running on
-a laptop beat GPT-6 Astra at reasoning, and that this is a new paradigm in AI. Sophontic released the model, the test
+a laptop beat GPT-6 Astra at reasoning, and that this is a new paradigm in AI. Sophontic released their model, the test
 data and 14 papers ([their repo](https://github.com/SophonticAI/Geometric-Reasoner-124M)). We downloaded all of it
 and tested it. Everything below can be rerun by anyone.
 
 ## In 30 seconds
 
-- ✅ **The model is real and works on its own test.** It scores 100%, including on new puzzles it never saw.
+- ✅ **Sophontic's model is real and works on its own test.** It scores 100%, including on new puzzles it never saw.
 - ⚠️ **An 80-line Python script with no AI also scores 100%** on their puzzles. So the test can't show anything special.
 - ❌ **It did not out-reason GPT-6 Astra.** On every puzzle with one clear answer, they tied. Astra's whole loss is on
   puzzles that contradict themselves as written and have no correct answer in plain logic. Two other big models in their own data, Claude Opus 5 and Gemini
   3.1 Pro, scored a perfect 300/300.
 - ❌ **The secret ingredient is secret.** Their papers say the training method is "proprietary and held under NDA".
   Nobody can check the main claim.
-- ❌ **The video says things their own papers contradict**, and leaves out the model's weak scores on public tests.
+- ❌ **The video says things their own papers contradict**, and leaves out the Sophontic model's weak scores on public tests.
 
 ## The test is a logic puzzle a calculator can solve
 
@@ -33,22 +33,22 @@ Small AI models learning this kind of puzzle isn't new either. [RuleTaker](https
 2020, and [COCONUT](https://arxiv.org/html/2412.06769) trained the same-sized GPT-2 on
 [ProntoQA](https://github.com/asaparov/prontoqa), the test this one is based on.
 
-## Where the model breaks
+## Where Sophontic's model breaks
 
-We shuffled the order of the facts in new puzzles. Same facts, same right answer. The model still got five puzzle
+We shuffled the order of the facts in new puzzles. Same facts, same right answer. Sophontic's model still got five puzzle
 types right, but on "heavier than" ordering puzzles it dropped from 100% to about 30%. The script doesn't care about
 order.
 
-![Bar chart: with shuffled facts the model stays at 100% on five puzzle types and drops to 30% on ordering puzzles](img/3-shuffle.png)
+![Bar chart: with shuffled facts Sophontic's model stays at 100% on five puzzle types and drops to 30% on ordering puzzles](img/3-shuffle.png)
 
 That's what a well-trained specialist looks like: it learned its training format very well, including the usual order
-of the facts. (To be fair, the model copes better than the script when rules are reworded. Details are in the fine
+of the facts. (To be fair, Sophontic's model copes better than the script when rules are reworded. Details are in the fine
 print at the bottom.)
 
 ## Did it beat Astra? No.
 
 > [!IMPORTANT]
-> **The small model did not out-reason GPT-6 Astra.** On every puzzle type with one clear answer, they tied: a
+> **Sophontic's small model did not out-reason GPT-6 Astra.** On every puzzle type with one clear answer, they tied: a
 > perfect 50 out of 50 each. Astra's entire loss is one puzzle type whose questions **contradict themselves as
 > written** and have no correct answer in plain logic. The answer key depends on a rule the puzzles never state.
 
@@ -61,9 +61,9 @@ from training puzzles graded by the same answer key. Astra was never told it. Ou
 wrote the rule in by hand.
 
 Some big models guessed the rule: **Claude Opus 5 and Gemini 3.1 Pro both scored a perfect 300 out of 300** in
-Sophontic's own data, these puzzles included. They tie the small model. The video's face-off used Astra.
+Sophontic's own data, these puzzles included. They tie Sophontic's model. The video's face-off used Astra.
 
-**So the small model didn't out-reason Astra. It knew a house rule that Astra was never told.**
+**So Sophontic's model didn't out-reason Astra. It knew a house rule that Astra was never told.**
 
 ## What the video says vs. what their own papers say
 
@@ -83,7 +83,7 @@ Sophontic's own data, these puzzles included. They tie the small model. The vide
 
 ## The secret ingredient
 
-The papers describe the data and the model's layout, but not the part they say makes it work: a "novel training
+The papers describe the data and their model's layout, but not the part they say makes it work: a "novel training
 gradient that operates on the geometry of the latent residual stream ... Specific details of this mechanism are
 proprietary." You can test the finished model, as we did. You can't test the method.
 
@@ -100,10 +100,10 @@ method could answer that.
 
 | Word in the video | What it means | What it does *not* prove |
 |---|---|---|
-| **Latent space** | The model's internal numbers between input and output. Every neural network has one. | That anything unusual happens in it. |
+| **Latent space** | A model's internal numbers between input and output. Every neural network has one. | That anything unusual happens in it. |
 | **Geometry / geometric reasoning** | Patterns in those internal numbers. | The demo never measures them. It only checks answers. |
 | **Flip rate / perturbation paradigm** | Change one fact, see if the answer changes. | That it's new (see 2020 papers above) or that passing it means deep reasoning. |
-| **Held out** | Test questions the model didn't train on. | They come from the same puzzle generator, so they're new copies of familiar puzzles. |
+| **Held out** | Test questions a model didn't train on. | They come from the same puzzle generator, so they're new copies of familiar puzzles. |
 | **Overfitting** | Learning the test instead of the skill. | Held-out questions don't rule it out (see the shuffle chart). |
 | **Catastrophic forgetting** | Learning something new makes a model lose old skills. | No experiment in the video tests a fix. |
 | **Cryptographically secured** | The test file has a fingerprint (hash), so changes would show. | Nothing about how hard or fair the test is. |
@@ -128,7 +128,7 @@ everything here can be rerun. If we got something wrong,
 6. The talk about biased critics is not evidence.
 
 **It does not support:**
-- That the model doesn't work. On its own test, it does.
+- That Sophontic's model doesn't work. On its own test, it does.
 - That the papers are careless throughout. They report bad results plainly and release their test data with hashes.
 - Anything about the authors' motives. This is about claims and evidence.
 
@@ -145,9 +145,9 @@ everything here can be rerun. If we got something wrong,
 | Demonstrates a fix for catastrophic forgetting | Contradicted by their own data notes |
 | Everything is open source, "the entire secret sauce" | Contradicted by their own Paper 11 and `docs/provenance.md` |
 | All models had the same training | Not shown |
-| The model absorbed reasoning "at 100% fidelity" | Overstated: 82% with rewording and shuffling, ~30% on shuffled ordering puzzles |
+| Sophontic's model absorbed reasoning "at 100% fidelity" | Overstated: 82% with rewording and shuffling, ~30% on shuffled ordering puzzles |
 | Held-out questions rule out overfitting | Overstated: same generator, and the shuffle result shows format dependence |
-| Industry reasoning tests "are stupid" (car-wash example) | Not relevant: their test has no common-sense questions, and the model failed the ones we tried |
+| Industry reasoning tests "are stupid" (car-wash example) | Not relevant: their test has no common-sense questions, and Sophontic's model failed the ones we tried |
 | The test is "cryptographically secured" | True, but it only proves the file wasn't changed |
 | Explained by geometry in the latent space | Untested by the demo |
 | Shapes in the data and shapes in the model are "one and the same" | Untested |
@@ -159,16 +159,16 @@ Quotes are from an auto-generated transcript and may have small errors.
 </details>
 
 <details>
-<summary><b>Fine print: how the script and the model compare, and limits of our tests</b></summary>
+<summary><b>Fine print: how our script and Sophontic's model compare, and limits of our tests</b></summary>
 
-We also tested the model and the script on the same new puzzles with facts reordered and rules reworded
+We also tested Sophontic's model and our script on the same new puzzles with facts reordered and rules reworded
 ("Every vork is a bork" → "If something is a vork, then it is a bork"). The right answers never change.
 
 ![Bar chart: original wording model 100% script 100%; facts reordered model 88% script 100%; reworded model 96% script 2%; both model 82% script 2%](img/2-rewording.png)
 
 The script only understands the exact sentence patterns it was written for, so new wording breaks it until someone
-adds the pattern (we added two, and it went back to 100%). The model copes with rewording without changes. That's a
-real point in the model's favour. The script's job here is to show that their test can be passed without any AI, not
+adds the pattern (we added two, and it went back to 100%). Sophontic's model copes with rewording without changes. That's a
+real point in the Sophontic model's favour. The script's job here is to show that their test can be passed without any AI, not
 that a script is a better general reasoner.
 
 Limits:
@@ -178,7 +178,7 @@ Limits:
 - `solver.py` was fixed against their 3,000 recorded puzzles, including the conflicting-rules convention, so its
   score there is tuned. The 720 new puzzles are the fairer test, but they use the same puzzle grammar.
 - We wrote the rewordings ourselves. Two kinds of change are not a full robustness test.
-- The shuffle result shows the model depends on fact order for ordering puzzles. It doesn't show why. Paper 11 says
+- The shuffle result shows Sophontic's model depends on fact order for ordering puzzles. It doesn't show why. Paper 11 says
   training shuffled facts at some levels; we don't know if that included ordering puzzles.
 - We haven't compared every training setup in Paper 14, so we don't claim the secret gradient adds nothing, only that
   the papers don't show it adds something.

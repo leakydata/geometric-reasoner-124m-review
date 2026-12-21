@@ -57,7 +57,7 @@ ax.set_xticks(x, conds); ax.set_ylim(0, 115); ax.set_yticks([0, 50, 100], ["0%",
 ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x", colors=TXT)
 ax.legend(frameon=False, loc="upper right", bbox_to_anchor=(1, 1.13), ncol=2)
 save(fig, "2-rewording.png", "Change the wording, and each one breaks somewhere different",
-     "720 new puzzles; the right answer never changes. Script needed new code for new wording; the model did not.")
+     "720 new puzzles; the right answer never changes. Our script needed new code for new wording; Sophontic's model did not.")
 
 # 3. Model, facts shuffled, by puzzle type
 fams = ["Is-a chains", "Property chains", "Ordering\n(\"heavier than\")", "Pick the\nright branch", "Conflicting\nrules", "Search\nbranches"]
@@ -67,7 +67,7 @@ ax.bar(range(6), vals, 0.5, color=BLUE, edgecolor="white", linewidth=2)
 for i, v in enumerate(vals): ax.text(i, v + 2, f"{v}%", ha="center", fontsize=10.5)
 ax.set_xticks(range(6), fams); ax.set_ylim(0, 115); ax.set_yticks([0, 50, 100], ["0%", "50%", "100%"])
 ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x", colors=TXT)
-save(fig, "3-shuffle.png", "Shuffle the facts, and the model fails ordering puzzles",
+save(fig, "3-shuffle.png", "Shuffle the facts, and Sophontic's model fails ordering puzzles",
      "Sophontic model with the same facts in a different order, by puzzle type (it was 100% on every type before)")
 
 # 4. Astra vs Sophontic at the hardest level, by puzzle type
