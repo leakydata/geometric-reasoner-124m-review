@@ -69,15 +69,21 @@ ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x
 save(fig, "3-shuffle.png", "Shuffle the facts, and the model fails ordering puzzles",
      "Sophontic model with the same facts in a different order, by puzzle type (it was 100% on every type before)")
 
-# 4. Astra by puzzle type
-fig, ax = plt.subplots(figsize=(8, 3.5)); fig.subplots_adjust(left=0.08, right=0.98, top=0.8, bottom=0.22)
-vals = [50, 50, 50, 50, 0, 50]
-ax.bar(range(6), vals, 0.5, color=BLUE, edgecolor="white", linewidth=2)
-for i, v in enumerate(vals): ax.text(i, v + 1.2, f"{v} of 50", ha="center", fontsize=10.5)
-ax.set_xticks(range(6), fams); ax.set_ylim(0, 58); ax.set_yticks([0, 25, 50])
+# 4. Astra vs Sophontic at the hardest level, by puzzle type
+AQUA = "#00b894"
+fig, ax = plt.subplots(figsize=(8, 4.1)); fig.subplots_adjust(left=0.08, right=0.98, top=0.8, bottom=0.2)
+soph, astra = [50]*6, [50, 50, 50, 50, 0, 50]
+x = np.arange(6); w = 0.36
+ax.bar(x - w/2 - 0.01, soph, w, color=BLUE, edgecolor="white", linewidth=2, label="Sophontic 124M")
+ax.bar(x + w/2 + 0.01, astra, w, color=AQUA, edgecolor="white", linewidth=2, label="GPT-6 Astra")
+ax.text(4 + w/2 + 0.01, 1.2, "0", ha="center", fontsize=10.5)
+for xi in (0, 1, 2, 3, 5): ax.text(xi, 52, "tie", ha="center", fontsize=10.5, color=TXT2)
+ax.text(4, 52, "puzzles contradict\nthemselves", ha="center", fontsize=9.5, color=TXT, fontweight="bold")
+ax.set_xticks(x, fams); ax.set_ylim(0, 64); ax.set_yticks([0, 25, 50])
 ax.yaxis.grid(True, color=GRID, linewidth=0.8); base(ax); ax.tick_params(axis="x", colors=TXT)
-save(fig, "4-astra.png", "GPT-6 Astra's whole \"loss\" is one puzzle type",
-     "Astra, pairs answered correctly both ways, by puzzle type. On \"conflicting rules\" it answered True every time.")
+ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, 1.2), ncol=2)
+save(fig, "4-astra.png", "Where puzzles have one clear answer, they tie",
+     "Hardest level: pairs (out of 50) answered correctly both ways, by puzzle type. The entire gap is one type whose puzzles contradict themselves as written.")
 
 # 5. Public benchmarks vs their own prediction
 names = ["RuleTaker-style", "ProofWriter", "BoolQ", "LogiQA", "CLUTRR"]

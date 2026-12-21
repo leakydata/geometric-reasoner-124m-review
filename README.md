@@ -8,8 +8,9 @@ and tested it. Everything below can be rerun by anyone.
 ## In 30 seconds
 
 - ✅ **The model is real and works on its own test.** It scores 100%, including on new puzzles it never saw.
-- ⚠️ **An 80-line Python script with no AI also scores 100%.** So the test can't show anything special.
-- ⚠️ **Astra "lost" on one puzzle type** whose right answer depends on a rule the puzzles never state.
+- ⚠️ **An 80-line Python script with no AI also scores 100%** on their puzzles. So the test can't show anything special.
+- ⚠️ **It didn't out-reason GPT-6 Astra.** On every puzzle with one clear answer, they tied. Astra's whole loss is on
+  puzzles that contradict themselves as written.
 - ❌ **The secret ingredient is secret.** Their papers say the training method is "proprietary and held under NDA".
   Nobody can check the main claim.
 - ❌ **The video says things their own papers contradict**, and leaves out the model's weak scores on public tests.
@@ -31,35 +32,36 @@ Small AI models learning this kind of puzzle isn't new either. [RuleTaker](https
 2020, and [COCONUT](https://arxiv.org/html/2412.06769) trained the same-sized GPT-2 on
 [ProntoQA](https://github.com/asaparov/prontoqa), the test this one is based on.
 
-## Where each one breaks
+## Where the model breaks
 
-We rewrote the same puzzles without changing any answers: facts in a different order, and rules in different words
-("Every vork is a bork" → "If something is a vork, then it is a bork").
-
-![Bar chart: original wording model 100% script 100%; facts reordered model 88% script 100%; reworded model 96% script 2%; both model 82% script 2%](img/2-rewording.png)
-
-- **The model handles new wording better than the script.** The script only knows the sentence patterns it was written
-  for, and only got back to 100% after we added two new patterns. That's a fair point in the model's favour.
-- **The model fails when facts are shuffled, on one puzzle type.** On "heavier than" ordering puzzles it drops from
-  100% to about 30%. The script doesn't care about order.
+We shuffled the order of the facts in new puzzles. Same facts, same right answer. The model still got five puzzle
+types right, but on "heavier than" ordering puzzles it dropped from 100% to about 30%. The script doesn't care about
+order.
 
 ![Bar chart: with shuffled facts the model stays at 100% on five puzzle types and drops to 30% on ordering puzzles](img/3-shuffle.png)
 
 That's what a well-trained specialist looks like: it learned its training format very well, including the usual order
-of the facts.
+of the facts. (To be fair, the model copes better than the script when rules are reworded. Details are in the fine
+print at the bottom.)
 
-## Why Astra "lost"
+## Did it beat Astra? Only on puzzles that contradict themselves
 
-![Bar chart: Astra scored 50 of 50 on five puzzle types and 0 of 50 on conflicting rules](img/4-astra.png)
+![Bar chart: Sophontic and Astra both score 50 of 50 on five puzzle types; on conflicting rules Sophontic 50, Astra 0](img/4-astra.png)
 
-The "conflicting rules" puzzles say things like:
+On five of the six puzzle types, both scored a perfect 50 out of 50. The whole difference is the "conflicting rules"
+type, which looks like this:
 
 > *Yasks are shy. Narfs are not shy. Things that are both yasks and narfs are not shy. Alex is a yask. Alex is a narf.
 > True or false: Alex is shy.*
 
-The first two rules contradict each other for Alex. The "right" answer assumes the more specific rule wins, but the
-puzzle never says so. The small model was trained on that convention; Astra wasn't. Astra answered "True" to every one
-of these, and our script only got them right after we wrote that convention in by hand.
+Read literally, this contradicts itself. "Yasks are shy" means every yask, so Alex is shy, and the other two rules say
+he isn't. In ordinary logic there's no single right answer. The answer key assumes "yasks are shy" really means
+"usually shy", and that the more specific rule wins. That's a reasonable convention, but the puzzles never say so.
+
+Sophontic's model was trained on that convention. Astra wasn't told it, and answered "True" every time. Our script
+only got these right after we wrote the convention in by hand.
+
+**So the small model didn't out-reason Astra. It knew a house rule that Astra was never told.**
 
 ## What the video says vs. what their own papers say
 
@@ -116,10 +118,11 @@ everything here can be rerun. If we got something wrong,
 
 **The evidence supports:**
 1. The test result isn't evidence of a new kind of reasoning. A short script matches it.
-2. The central claim can't be checked, because the training method is secret.
-3. The video claims more than the papers do, and leaves out the weak public-test results.
-4. Their own later work credits the training data and an existing method, not the secret gradient.
-5. The talk about biased critics is not evidence.
+2. It did not out-reason Astra. They tie wherever the puzzle has one clear answer.
+3. The central claim can't be checked, because the training method is secret.
+4. The video claims more than the papers do, and leaves out the weak public-test results.
+5. Their own later work credits the training data and an existing method, not the secret gradient.
+6. The talk about biased critics is not evidence.
 
 **It does not support:**
 - That the model doesn't work. On its own test, it does.
@@ -132,7 +135,7 @@ everything here can be rerun. If we got something wrong,
 | Claim | Verdict |
 |---|---|
 | 100% strict flip on their test | True (recorded 3,000/3,000; we got 720/720 on new puzzles) |
-| Beats Astra on flip rate at the hardest level | True, narrowly: 300/300 vs 250/300, all from one puzzle type |
+| Beats Astra on flip rate at the hardest level | Misleading: 300/300 vs 250/300, but they tie on every puzzle type with a clear answer; the gap is all on self-contradicting puzzles |
 | Small models can't reason below ~70B parameters | False for this task type |
 | Standard tests have no flip test; Sophontic coined it | False as a claim of novelty |
 | Crushes giants "by up to three orders of magnitude" | Contradicted by their own Paper 11 |
@@ -153,7 +156,21 @@ Quotes are from an auto-generated transcript and may have small errors.
 </details>
 
 <details>
-<summary><b>Limits of our own tests</b></summary>
+<summary><b>Fine print: how the script and the model compare, and limits of our tests</b></summary>
+
+We also tested the model and the script on the same new puzzles with facts reordered and rules reworded
+("Every vork is a bork" → "If something is a vork, then it is a bork"). The right answers never change.
+
+![Bar chart: original wording model 100% script 100%; facts reordered model 88% script 100%; reworded model 96% script 2%; both model 82% script 2%](img/2-rewording.png)
+
+The script only understands the exact sentence patterns it was written for, so new wording breaks it until someone
+adds the pattern (we added two, and it went back to 100%). The model copes with rewording without changes. That's a
+real point in the model's favour. The script's job here is to show that their test can be passed without any AI, not
+that a script is a better general reasoner.
+
+Limits:
+- On the conflicting-rules puzzles, a reader could treat the "things that are both" rule as a hint. Astra didn't. The
+  puzzles still contradict themselves as written.
 
 - `solver.py` was fixed against their 3,000 recorded puzzles, including the conflicting-rules convention, so its
   score there is tuned. The 720 new puzzles are the fairer test, but they use the same puzzle grammar.
